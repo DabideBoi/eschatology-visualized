@@ -1,0 +1,191 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 26, 26, 26;
+  --background-start-rgb: 212, 184, 150;
+  --background-end-rgb: 232, 212, 184;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(
+    to bottom,
+    rgb(var(--background-start-rgb)),
+    rgb(var(--background-end-rgb))
+  );
+  min-height: 100vh;
+}
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+  
+  body {
+    @apply font-serif antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif font-bold;
+  }
+}
+
+@layer components {
+  .page-container {
+    @apply min-h-screen flex flex-col;
+  }
+  
+  .main-content {
+    @apply flex-1 container mx-auto px-4 py-8;
+  }
+  
+  .card {
+    @apply bg-sepia-light/80 backdrop-blur-sm rounded-lg shadow-lg border border-sepia-dark/20 p-6;
+  }
+  
+  .btn {
+    @apply px-4 py-2 rounded-md font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2;
+  }
+  
+  .btn-primary {
+    @apply btn bg-crimson text-white hover:bg-crimson-dark focus:ring-crimson;
+  }
+  
+  .btn-secondary {
+    @apply btn bg-royal text-white hover:bg-royal-dark focus:ring-royal;
+  }
+  
+  .btn-outline {
+    @apply btn border-2 border-crimson text-crimson hover:bg-crimson hover:text-white focus:ring-crimson;
+  }
+  
+  .view-selector-btn {
+    @apply px-4 py-2 rounded-md text-sm font-medium transition-all duration-200;
+    @apply border-2 border-transparent;
+    @apply hover:border-crimson/50 hover:bg-sepia;
+  }
+  
+  .view-selector-btn.active {
+    @apply bg-crimson text-white border-crimson;
+  }
+  
+  .pro-item {
+    @apply flex items-start gap-2 text-olive-dark;
+  }
+  
+  .pro-item::before {
+    content: "✓";
+    @apply text-olive font-bold flex-shrink-0;
+  }
+  
+  .con-item {
+    @apply flex items-start gap-2 text-crimson-dark;
+  }
+  
+  .con-item::before {
+    content: "✗";
+    @apply text-crimson font-bold flex-shrink-0;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .timeline-segment {
+    @apply transition-all duration-300 ease-in-out;
+  }
+  
+  .timeline-label {
+    @apply text-xs sm:text-sm font-semibold uppercase tracking-wide;
+  }
+  
+  /* Animation utilities */
+  .animate-fadeIn {
+    animation: fadeIn 0.3s ease-in-out;
+  }
+  
+  .animate-slideIn {
+    animation: slideIn 0.3s ease-out;
+  }
+  
+  .animate-slideOut {
+    animation: slideOut 0.3s ease-in;
+  }
+}
+
+/* Keyframe animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideOut {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+}
+
+/* Custom scrollbar for webkit browsers */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-sepia-light;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-sepia-dark rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-crimson/50;
+}
+
+/* Focus visible styles for accessibility */
+:focus-visible {
+  @apply outline-none ring-2 ring-crimson ring-offset-2 ring-offset-sepia;
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  body {
+    background: white;
+  }
+  
+  .card {
+    box-shadow: none;
+    border: 1px solid #ccc;
+  }
+}
