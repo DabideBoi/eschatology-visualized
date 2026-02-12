@@ -24,9 +24,9 @@ export function SocietyArrow({
   direction,
   label,
   color = '#00CED1',
-  height = 16,
+  height = 20,
 }: SocietyArrowProps) {
-  const arrowHeadWidth = 20;
+  const arrowHeadWidth = 24;
   const arrowBodyWidth = width - arrowHeadWidth;
   
   // Generate unique ID for gradient using React's useId hook for SSR compatibility
@@ -50,19 +50,41 @@ export function SocietyArrow({
         </linearGradient>
       </defs>
       
+      {/* Label text - positioned above the arrow */}
+      {label && (
+        <text
+          x={x + width / 2}
+          y={y - 8}
+          textAnchor="middle"
+          fontSize={10}
+          fontWeight="bold"
+          fontFamily="sans-serif"
+          className="select-none"
+        >
+          {direction === 'declining' ? (
+            <>
+              <tspan fill="#228B22">SOCIETY GROWS </tspan>
+              <tspan fill="#B22222">PROGRESSIVELY MORE EVIL</tspan>
+            </>
+          ) : (
+            <tspan fill="#228B22">{label}</tspan>
+          )}
+        </text>
+      )}
+      
       {/* Arrow body - angled based on direction */}
       <path
         d={
           isImproving
             ? `M ${x} ${y + height} 
                L ${x + arrowBodyWidth} ${y} 
-               L ${x + arrowBodyWidth} ${y + height * 0.3}
-               L ${x} ${y + height + height * 0.3}
+               L ${x + arrowBodyWidth} ${y + height * 0.4}
+               L ${x} ${y + height + height * 0.4}
                Z`
             : `M ${x} ${y} 
                L ${x + arrowBodyWidth} ${y + height} 
-               L ${x + arrowBodyWidth} ${y + height + height * 0.3}
-               L ${x} ${y + height * 0.3}
+               L ${x + arrowBodyWidth} ${y + height + height * 0.4}
+               L ${x} ${y + height * 0.4}
                Z`
         }
         fill={`url(#${gradientId})`}
@@ -82,28 +104,6 @@ export function SocietyArrow({
         fill={color}
         opacity={0.8}
       />
-      
-      {/* Label text */}
-      {label && (
-        <text
-          x={x + width / 2}
-          y={y - 8}
-          textAnchor="middle"
-          fontSize={9}
-          fontWeight="bold"
-          fontFamily="sans-serif"
-          className="select-none"
-        >
-          {direction === 'declining' ? (
-            <>
-              <tspan fill="#228B22">SOCIETY GROWS </tspan>
-              <tspan fill="#B22222">PROGRESSIVELY MORE EVIL</tspan>
-            </>
-          ) : (
-            <tspan fill="#228B22">{label}</tspan>
-          )}
-        </text>
-      )}
     </g>
   );
 }

@@ -13,15 +13,23 @@ interface TimelineBaseProps {
 /**
  * Base timeline component with horizontal arrow representing time
  * Provides the SVG container and main timeline arrow
+ * 
+ * Layout zones (from top to bottom):
+ * - Y=20-60: Event labels and markers (Rapture, 2nd Coming, Judgement)
+ * - Y=70-100: Society trend arrow with text
+ * - Y=130-150: Main timeline arrow with cross marker
+ * - Y=170-210: Period segment boxes (Church Age, Tribulation, etc.)
+ * - Y=220-250: Period labels below segments
+ * - Y=260+: Any additional annotations
  */
 export function TimelineBase({
   width = 700,
-  height = 200,
+  height = 320,
   padding = 40,
   children,
   className = '',
 }: TimelineBaseProps) {
-  const timelineY = height * 0.55; // Position timeline slightly below center
+  const timelineY = 140; // Fixed position for timeline arrow
   const timelineStartX = padding + 20;
   const timelineEndX = width - padding;
   const arrowHeadSize = 12;
@@ -72,9 +80,16 @@ export function TimelineBase({
 // Export timeline constants for child components
 export const TIMELINE_CONSTANTS = {
   defaultWidth: 700,
-  defaultHeight: 200,
+  defaultHeight: 320,
   defaultPadding: 40,
-  getTimelineY: (height: number) => height * 0.55,
+  // Fixed Y positions for consistent layout
+  eventLabelY: 30,        // Top area for event labels
+  societyArrowY: 75,      // Society trend arrow area
+  timelineY: 140,         // Main timeline arrow
+  segmentY: 165,          // Period segments below timeline
+  annotationY: 240,       // Bottom annotations
+  // Helper functions
+  getTimelineY: () => 140,
   getTimelineStartX: (padding: number) => padding + 20,
   getTimelineEndX: (width: number, padding: number) => width - padding,
 };

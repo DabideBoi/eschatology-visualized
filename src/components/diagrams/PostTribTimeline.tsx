@@ -19,29 +19,29 @@ interface PostTribTimelineProps {
  */
 export function PostTribTimeline({ className = '' }: PostTribTimelineProps) {
   const width = TIMELINE_CONSTANTS.defaultWidth;
-  const height = TIMELINE_CONSTANTS.defaultHeight;
+  const height = 350; // Increased height for complex layout
   const padding = TIMELINE_CONSTANTS.defaultPadding;
   
-  const timelineY = TIMELINE_CONSTANTS.getTimelineY(height);
+  const timelineY = 160; // Adjusted timeline position
   const timelineStartX = TIMELINE_CONSTANTS.getTimelineStartX(padding);
   const timelineEndX = TIMELINE_CONSTANTS.getTimelineEndX(width, padding);
   const timelineWidth = timelineEndX - timelineStartX;
   
   // Segment positions
-  const segmentHeight = 28;
-  const segmentY = timelineY + 15;
+  const segmentHeight = 32;
+  const segmentY = 190; // Below timeline
   
   // Calculate segment positions
   const churchAgeStart = timelineStartX + timelineWidth * 0.05;
   const churchAgeWidth = timelineWidth * 0.28;
   
-  const tribulationStart = churchAgeStart + churchAgeWidth + 5;
+  const tribulationStart = churchAgeStart + churchAgeWidth + 8;
   const tribulationWidth = timelineWidth * 0.18;
   
-  const millenniumStart = tribulationStart + tribulationWidth + 5;
+  const millenniumStart = tribulationStart + tribulationWidth + 8;
   const millenniumWidth = timelineWidth * 0.26;
   
-  const eternityStart = millenniumStart + millenniumWidth + 5;
+  const eternityStart = millenniumStart + millenniumWidth + 8;
   const eternityWidth = timelineWidth * 0.12;
   
   // Event positions - rapture and second coming are at the SAME position
@@ -56,12 +56,12 @@ export function PostTribTimeline({ className = '' }: PostTribTimelineProps) {
     <TimelineBase width={width} height={height} padding={padding} className={className}>
       {/* Rapture/Second Coming highlight zone - shows where both occur simultaneously */}
       <rect
-        x={raptureSecondComingX - 15}
-        y={15}
-        width={50}
-        height={timelineY + segmentHeight + 15}
+        x={raptureSecondComingX - 25}
+        y={25}
+        width={70}
+        height={timelineY - 10}
         fill={raptureColor}
-        fillOpacity={0.1}
+        fillOpacity={0.08}
         rx={4}
       />
       
@@ -81,7 +81,7 @@ export function PostTribTimeline({ className = '' }: PostTribTimelineProps) {
         height={segmentHeight}
         label="THE CHURCH AGE"
         color="#4169E1"
-        fontSize={9}
+        fontSize={10}
       />
       
       <TimelineSegment
@@ -91,7 +91,7 @@ export function PostTribTimeline({ className = '' }: PostTribTimelineProps) {
         height={segmentHeight}
         label="TRIBULATION (7 YRS)"
         color={tribulationColor}
-        fontSize={8}
+        fontSize={9}
       />
       
       <TimelineSegment
@@ -101,7 +101,7 @@ export function PostTribTimeline({ className = '' }: PostTribTimelineProps) {
         height={segmentHeight}
         label="MILLENNIUM"
         color="#4169E1"
-        fontSize={9}
+        fontSize={10}
       />
       
       <TimelineSegment
@@ -111,55 +111,45 @@ export function PostTribTimeline({ className = '' }: PostTribTimelineProps) {
         height={segmentHeight}
         label="ETERNITY"
         color="#00008B"
-        fontSize={9}
+        fontSize={10}
       />
       
-      {/* Church through tribulation annotation */}
+      {/* Church through tribulation annotation - below tribulation segment */}
       <text
         x={tribulationStart + tribulationWidth / 2}
-        y={25}
-        fontSize={7}
+        y={segmentY + segmentHeight + 18}
+        fontSize={9}
         fill={tribulationColor}
         textAnchor="middle"
         fontWeight="bold"
       >
-        CHURCH GOES
-      </text>
-      <text
-        x={tribulationStart + tribulationWidth / 2}
-        y={34}
-        fontSize={7}
-        fill={tribulationColor}
-        textAnchor="middle"
-        fontWeight="bold"
-      >
-        THROUGH
+        CHURCH GOES THROUGH
       </text>
       
       {/* Rapture indicator with dashed lines - positioned at END with Second Coming */}
       <RaptureIndicator
         x={raptureSecondComingX + 20}
-        y={timelineY - 25}
-        height={30}
+        y={timelineY - 15}
+        height={20}
         color={raptureColor}
       />
       
-      {/* Combined Rapture/Second Coming Event */}
+      {/* Combined Rapture/Second Coming Event - stacked vertically at top */}
       <TimelineEvent
-        x={raptureSecondComingX - 20}
-        y={timelineY - 80}
+        x={raptureSecondComingX - 10}
+        y={30}
         label="RAPTURE"
         color={raptureColor}
         showArrow={false}
-        width={60}
-        height={20}
-        fontSize={8}
+        width={70}
+        height={22}
+        fontSize={10}
       />
       
       {/* Plus sign connecting the two */}
       <text
         x={raptureSecondComingX + 10}
-        y={timelineY - 62}
+        y={68}
         fontSize={14}
         fill={combinedEventColor}
         textAnchor="middle"
@@ -169,28 +159,40 @@ export function PostTribTimeline({ className = '' }: PostTribTimelineProps) {
       </text>
       
       <TimelineEvent
-        x={raptureSecondComingX - 20}
-        y={timelineY - 55}
+        x={raptureSecondComingX - 10}
+        y={75}
         label="2nd COMING"
         color={combinedEventColor}
         showArrow={true}
         arrowDirection="down"
-        arrowLength={25}
-        width={75}
-        height={22}
-        fontSize={9}
+        arrowLength={55}
+        width={80}
+        height={24}
+        fontSize={10}
       />
       
-      {/* Simultaneous annotation */}
+      {/* Simultaneous annotation - positioned further right to avoid overlap */}
       <text
-        x={raptureSecondComingX + 10}
+        x={millenniumStart + millenniumWidth / 2}
         y={segmentY + segmentHeight + 18}
-        fontSize={7}
+        fontSize={9}
         fill={raptureColor}
         textAnchor="middle"
         fontWeight="bold"
       >
         SIMULTANEOUS
+      </text>
+      
+      {/* Bottom annotation */}
+      <text
+        x={width / 2}
+        y={height - 20}
+        textAnchor="middle"
+        fontSize={10}
+        fill="#666"
+        fontStyle="italic"
+      >
+        Church goes through tribulation; rapture and return occur together
       </text>
     </TimelineBase>
   );

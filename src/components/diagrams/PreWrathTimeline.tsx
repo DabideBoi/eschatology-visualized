@@ -14,47 +14,47 @@ interface PreWrathTimelineProps {
 /**
  * Pre-Wrath Rapture Timeline
  * - Rapture occurs AFTER the midpoint but BEFORE God's wrath is poured out
- * - Timeline: Cross → Church Age → Beginning of Sorrows → Abomination → Great Tribulation → RAPTURE → Day of the Lord → 2nd Coming → Millennium → Eternity
+ * - Timeline: Cross → Church Age → Beginning of Sorrows → Great Tribulation → RAPTURE → Day of the Lord → 2nd Coming → Millennium → Eternity
  * - Distinguishes between Satan's wrath (tribulation) and God's wrath (Day of the Lord)
  */
 export function PreWrathTimeline({ className = '' }: PreWrathTimelineProps) {
   const width = TIMELINE_CONSTANTS.defaultWidth;
-  const height = TIMELINE_CONSTANTS.defaultHeight;
+  const height = 350; // Increased height for complex layout
   const padding = TIMELINE_CONSTANTS.defaultPadding;
   
-  const timelineY = TIMELINE_CONSTANTS.getTimelineY(height);
+  const timelineY = 160; // Adjusted timeline position
   const timelineStartX = TIMELINE_CONSTANTS.getTimelineStartX(padding);
   const timelineEndX = TIMELINE_CONSTANTS.getTimelineEndX(width, padding);
   const timelineWidth = timelineEndX - timelineStartX;
   
   // Segment positions
-  const segmentHeight = 28;
-  const segmentY = timelineY + 15;
+  const segmentHeight = 32;
+  const segmentY = 190; // Below timeline
   
   // Calculate segment positions - more detailed breakdown
   const churchAgeStart = timelineStartX + timelineWidth * 0.05;
-  const churchAgeWidth = timelineWidth * 0.20;
+  const churchAgeWidth = timelineWidth * 0.18;
   
   // Beginning of Sorrows (first part of tribulation)
-  const sorrowsStart = churchAgeStart + churchAgeWidth + 5;
-  const sorrowsWidth = timelineWidth * 0.08;
+  const sorrowsStart = churchAgeStart + churchAgeWidth + 6;
+  const sorrowsWidth = timelineWidth * 0.09;
   
   // Great Tribulation (Satan's wrath)
-  const greatTribStart = sorrowsStart + sorrowsWidth + 3;
-  const greatTribWidth = timelineWidth * 0.10;
+  const greatTribStart = sorrowsStart + sorrowsWidth + 6;
+  const greatTribWidth = timelineWidth * 0.11;
   
   // Day of the Lord (God's wrath) - after rapture
-  const dayOfLordStart = greatTribStart + greatTribWidth + 15;
-  const dayOfLordWidth = timelineWidth * 0.08;
+  const dayOfLordStart = greatTribStart + greatTribWidth + 25;
+  const dayOfLordWidth = timelineWidth * 0.09;
   
-  const millenniumStart = dayOfLordStart + dayOfLordWidth + 5;
-  const millenniumWidth = timelineWidth * 0.22;
+  const millenniumStart = dayOfLordStart + dayOfLordWidth + 6;
+  const millenniumWidth = timelineWidth * 0.20;
   
-  const eternityStart = millenniumStart + millenniumWidth + 5;
+  const eternityStart = millenniumStart + millenniumWidth + 6;
   const eternityWidth = timelineWidth * 0.10;
   
   // Event positions
-  const raptureX = greatTribStart + greatTribWidth; // After Great Trib, before Day of Lord
+  const raptureX = greatTribStart + greatTribWidth + 8; // After Great Trib, before Day of Lord
   const secondComingX = millenniumStart;
   
   // Colors
@@ -67,12 +67,12 @@ export function PreWrathTimeline({ className = '' }: PreWrathTimelineProps) {
     <TimelineBase width={width} height={height} padding={padding} className={className}>
       {/* Rapture highlight zone - shows where rapture occurs */}
       <rect
-        x={raptureX - 5}
-        y={15}
-        width={35}
-        height={timelineY + segmentHeight + 15}
+        x={raptureX - 12}
+        y={35}
+        width={50}
+        height={timelineY - 20}
         fill={raptureColor}
-        fillOpacity={0.1}
+        fillOpacity={0.08}
         rx={4}
       />
       
@@ -92,7 +92,7 @@ export function PreWrathTimeline({ className = '' }: PreWrathTimelineProps) {
         height={segmentHeight}
         label="CHURCH AGE"
         color="#4169E1"
-        fontSize={8}
+        fontSize={9}
       />
       
       {/* Beginning of Sorrows */}
@@ -103,7 +103,7 @@ export function PreWrathTimeline({ className = '' }: PreWrathTimelineProps) {
         height={segmentHeight}
         label="SORROWS"
         color={sorrowsColor}
-        fontSize={7}
+        fontSize={8}
       />
       
       {/* Great Tribulation - Satan's Wrath */}
@@ -114,7 +114,7 @@ export function PreWrathTimeline({ className = '' }: PreWrathTimelineProps) {
         height={segmentHeight}
         label="GREAT TRIB"
         color={greatTribColor}
-        fontSize={7}
+        fontSize={8}
       />
       
       {/* Day of the Lord - God's Wrath */}
@@ -125,7 +125,7 @@ export function PreWrathTimeline({ className = '' }: PreWrathTimelineProps) {
         height={segmentHeight}
         label="DAY OF LORD"
         color={dayOfLordColor}
-        fontSize={6}
+        fontSize={7}
       />
       
       <TimelineSegment
@@ -135,7 +135,7 @@ export function PreWrathTimeline({ className = '' }: PreWrathTimelineProps) {
         height={segmentHeight}
         label="MILLENNIUM"
         color="#4169E1"
-        fontSize={9}
+        fontSize={10}
       />
       
       <TimelineSegment
@@ -145,78 +145,57 @@ export function PreWrathTimeline({ className = '' }: PreWrathTimelineProps) {
         height={segmentHeight}
         label="ETERNITY"
         color="#00008B"
-        fontSize={8}
+        fontSize={9}
       />
       
-      {/* Satan's Wrath annotation */}
+      {/* Wrath labels - positioned below segments */}
       <text
         x={greatTribStart + greatTribWidth / 2}
-        y={25}
-        fontSize={6}
+        y={segmentY + segmentHeight + 18}
+        fontSize={8}
         fill={greatTribColor}
         textAnchor="middle"
         fontWeight="bold"
       >
-        SATAN&apos;S
-      </text>
-      <text
-        x={greatTribStart + greatTribWidth / 2}
-        y={33}
-        fontSize={6}
-        fill={greatTribColor}
-        textAnchor="middle"
-        fontWeight="bold"
-      >
-        WRATH
+        SATAN&apos;S WRATH
       </text>
       
-      {/* God's Wrath annotation */}
       <text
         x={dayOfLordStart + dayOfLordWidth / 2}
-        y={25}
-        fontSize={6}
+        y={segmentY + segmentHeight + 18}
+        fontSize={8}
         fill={dayOfLordColor}
         textAnchor="middle"
         fontWeight="bold"
       >
-        GOD&apos;S
-      </text>
-      <text
-        x={dayOfLordStart + dayOfLordWidth / 2}
-        y={33}
-        fontSize={6}
-        fill={dayOfLordColor}
-        textAnchor="middle"
-        fontWeight="bold"
-      >
-        WRATH
+        GOD&apos;S WRATH
       </text>
       
       {/* Rapture indicator with dashed lines */}
       <RaptureIndicator
         x={raptureX + 18}
-        y={timelineY - 25}
-        height={30}
+        y={timelineY - 15}
+        height={20}
         color={raptureColor}
       />
       
-      {/* Events above timeline */}
+      {/* Events above timeline - positioned at top */}
       <TimelineEvent
-        x={raptureX - 10}
-        y={timelineY - 70}
+        x={raptureX}
+        y={40}
         label="RAPTURE"
         color={raptureColor}
         showArrow={false}
-        width={60}
-        height={20}
-        fontSize={8}
+        width={70}
+        height={24}
+        fontSize={10}
       />
       
       {/* 6th Seal annotation */}
       <text
         x={raptureX + 10}
-        y={timelineY - 78}
-        fontSize={6}
+        y={78}
+        fontSize={9}
         fill={raptureColor}
         textAnchor="middle"
         fontWeight="bold"
@@ -226,27 +205,27 @@ export function PreWrathTimeline({ className = '' }: PreWrathTimelineProps) {
       
       <TimelineEvent
         x={secondComingX}
-        y={timelineY - 55}
+        y={40}
         label="2nd COMING"
         color="#B22222"
         showArrow={true}
         arrowDirection="down"
-        arrowLength={25}
-        width={75}
-        height={22}
-        fontSize={9}
+        arrowLength={95}
+        width={80}
+        height={24}
+        fontSize={10}
       />
       
-      {/* Distinction annotation */}
+      {/* Bottom annotation */}
       <text
-        x={raptureX + 10}
-        y={segmentY + segmentHeight + 18}
-        fontSize={6}
-        fill={raptureColor}
+        x={width / 2}
+        y={height - 20}
         textAnchor="middle"
-        fontWeight="bold"
+        fontSize={10}
+        fill="#666"
+        fontStyle="italic"
       >
-        BEFORE GOD&apos;S WRATH
+        Church is raptured after Satan&apos;s wrath but before God&apos;s wrath
       </text>
     </TimelineBase>
   );

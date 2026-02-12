@@ -19,33 +19,33 @@ interface PreTribTimelineProps {
  */
 export function PreTribTimeline({ className = '' }: PreTribTimelineProps) {
   const width = TIMELINE_CONSTANTS.defaultWidth;
-  const height = TIMELINE_CONSTANTS.defaultHeight;
+  const height = 350; // Increased height for better spacing
   const padding = TIMELINE_CONSTANTS.defaultPadding;
   
-  const timelineY = TIMELINE_CONSTANTS.getTimelineY(height);
+  const timelineY = 160; // Adjusted timeline position
   const timelineStartX = TIMELINE_CONSTANTS.getTimelineStartX(padding);
   const timelineEndX = TIMELINE_CONSTANTS.getTimelineEndX(width, padding);
   const timelineWidth = timelineEndX - timelineStartX;
   
   // Segment positions
-  const segmentHeight = 28;
-  const segmentY = timelineY + 15;
+  const segmentHeight = 32;
+  const segmentY = 190; // Below timeline
   
   // Calculate segment positions
   const churchAgeStart = timelineStartX + timelineWidth * 0.05;
   const churchAgeWidth = timelineWidth * 0.30;
   
-  const tribulationStart = churchAgeStart + churchAgeWidth + 15;
+  const tribulationStart = churchAgeStart + churchAgeWidth + 25;
   const tribulationWidth = timelineWidth * 0.18;
   
-  const millenniumStart = tribulationStart + tribulationWidth + 5;
+  const millenniumStart = tribulationStart + tribulationWidth + 8;
   const millenniumWidth = timelineWidth * 0.25;
   
-  const eternityStart = millenniumStart + millenniumWidth + 5;
+  const eternityStart = millenniumStart + millenniumWidth + 8;
   const eternityWidth = timelineWidth * 0.12;
   
   // Event positions
-  const raptureX = tribulationStart - 15;
+  const raptureX = tribulationStart - 18;
   const secondComingX = millenniumStart;
   
   // Colors
@@ -56,12 +56,12 @@ export function PreTribTimeline({ className = '' }: PreTribTimelineProps) {
     <TimelineBase width={width} height={height} padding={padding} className={className}>
       {/* Rapture highlight zone - shows where rapture occurs */}
       <rect
-        x={raptureX - 10}
-        y={20}
-        width={40}
-        height={timelineY + segmentHeight + 10}
+        x={raptureX - 18}
+        y={25}
+        width={55}
+        height={timelineY - 10}
         fill={raptureColor}
-        fillOpacity={0.1}
+        fillOpacity={0.08}
         rx={4}
       />
       
@@ -81,7 +81,7 @@ export function PreTribTimeline({ className = '' }: PreTribTimelineProps) {
         height={segmentHeight}
         label="THE CHURCH AGE"
         color="#4169E1"
-        fontSize={9}
+        fontSize={10}
       />
       
       <TimelineSegment
@@ -91,7 +91,7 @@ export function PreTribTimeline({ className = '' }: PreTribTimelineProps) {
         height={segmentHeight}
         label="TRIBULATION (7 YRS)"
         color={tribulationColor}
-        fontSize={8}
+        fontSize={9}
       />
       
       <TimelineSegment
@@ -101,7 +101,7 @@ export function PreTribTimeline({ className = '' }: PreTribTimelineProps) {
         height={segmentHeight}
         label="MILLENNIUM"
         color="#4169E1"
-        fontSize={9}
+        fontSize={10}
       />
       
       <TimelineSegment
@@ -111,63 +111,65 @@ export function PreTribTimeline({ className = '' }: PreTribTimelineProps) {
         height={segmentHeight}
         label="ETERNITY"
         color="#00008B"
-        fontSize={9}
+        fontSize={10}
       />
       
       {/* Rapture indicator with dashed lines - positioned BEFORE tribulation */}
       <RaptureIndicator
         x={raptureX + 25}
-        y={timelineY - 30}
-        height={35}
+        y={timelineY - 15}
+        height={20}
         color={raptureColor}
       />
       
-      {/* Events above timeline */}
+      {/* Events above timeline - positioned at top */}
       <TimelineEvent
-        x={raptureX - 5}
-        y={timelineY - 75}
+        x={raptureX}
+        y={40}
         label="RAPTURE"
         color={raptureColor}
         showArrow={false}
-        width={65}
-        height={22}
-        fontSize={9}
+        width={70}
+        height={24}
+        fontSize={10}
       />
       
       {/* Church escapes tribulation annotation */}
       <text
         x={raptureX + 10}
-        y={25}
-        fontSize={7}
+        y={78}
+        fontSize={9}
         fill={raptureColor}
         textAnchor="middle"
         fontWeight="bold"
       >
-        CHURCH
-      </text>
-      <text
-        x={raptureX + 10}
-        y={34}
-        fontSize={7}
-        fill={raptureColor}
-        textAnchor="middle"
-        fontWeight="bold"
-      >
-        ESCAPES
+        CHURCH ESCAPES
       </text>
       
       <TimelineEvent
         x={secondComingX}
-        y={timelineY - 55}
+        y={40}
         label="2nd COMING"
         color="#B22222"
         showArrow={true}
         arrowDirection="down"
-        arrowLength={25}
-        width={75}
-        height={22}
-        fontSize={9}
+        arrowLength={95}
+        width={80}
+        height={24}
+        fontSize={10}
       />
+      
+      {/* Bottom annotation */}
+      <text
+        x={width / 2}
+        y={height - 20}
+        textAnchor="middle"
+        fontSize={10}
+        fill="#666"
+        fontStyle="italic"
+      >
+        Church is raptured before the tribulation begins
+      </text>
     </TimelineBase>
   );
 }

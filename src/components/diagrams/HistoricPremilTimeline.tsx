@@ -23,26 +23,26 @@ export function HistoricPremilTimeline({ className = '' }: HistoricPremilTimelin
   const height = TIMELINE_CONSTANTS.defaultHeight;
   const padding = TIMELINE_CONSTANTS.defaultPadding;
   
-  const timelineY = TIMELINE_CONSTANTS.getTimelineY(height);
+  const timelineY = TIMELINE_CONSTANTS.timelineY;
   const timelineStartX = TIMELINE_CONSTANTS.getTimelineStartX(padding);
   const timelineEndX = TIMELINE_CONSTANTS.getTimelineEndX(width, padding);
   const timelineWidth = timelineEndX - timelineStartX;
   
   // Segment positions (percentages converted to pixels)
-  const segmentHeight = 28;
-  const segmentY = timelineY + 15;
+  const segmentHeight = 32;
+  const segmentY = TIMELINE_CONSTANTS.segmentY;
   
   // Calculate segment positions
   const churchAgeStart = timelineStartX + timelineWidth * 0.05;
   const churchAgeWidth = timelineWidth * 0.40;
   
-  const tribulationStart = churchAgeStart + churchAgeWidth + 5;
+  const tribulationStart = churchAgeStart + churchAgeWidth + 8;
   const tribulationWidth = timelineWidth * 0.12;
   
-  const millenniumStart = tribulationStart + tribulationWidth + 5;
+  const millenniumStart = tribulationStart + tribulationWidth + 8;
   const millenniumWidth = timelineWidth * 0.25;
   
-  const eternityStart = millenniumStart + millenniumWidth + 5;
+  const eternityStart = millenniumStart + millenniumWidth + 8;
   const eternityWidth = timelineWidth * 0.13;
   
   // Event positions
@@ -54,7 +54,7 @@ export function HistoricPremilTimeline({ className = '' }: HistoricPremilTimelin
       {/* Society Arrow - declining */}
       <SocietyArrow
         x={churchAgeStart}
-        y={25}
+        y={TIMELINE_CONSTANTS.societyArrowY}
         width={tribulationStart + tribulationWidth - churchAgeStart}
         direction="declining"
         label="SOCIETY GROWS PROGRESSIVELY MORE EVIL"
@@ -77,7 +77,7 @@ export function HistoricPremilTimeline({ className = '' }: HistoricPremilTimelin
         height={segmentHeight}
         label="THE CHURCH AGE"
         color="#4169E1"
-        fontSize={9}
+        fontSize={10}
       />
       
       <TimelineSegment
@@ -87,7 +87,7 @@ export function HistoricPremilTimeline({ className = '' }: HistoricPremilTimelin
         height={segmentHeight}
         label="TRIBULATION"
         color="#00BCD4"
-        fontSize={8}
+        fontSize={9}
       />
       
       <TimelineSegment
@@ -97,7 +97,7 @@ export function HistoricPremilTimeline({ className = '' }: HistoricPremilTimelin
         height={segmentHeight}
         label="MILLENNIUM"
         color="#4169E1"
-        fontSize={9}
+        fontSize={10}
       />
       
       <TimelineSegment
@@ -107,35 +107,47 @@ export function HistoricPremilTimeline({ className = '' }: HistoricPremilTimelin
         height={segmentHeight}
         label="ETERNITY"
         color="#00008B"
-        fontSize={9}
+        fontSize={10}
       />
       
       {/* Events above timeline */}
       <TimelineEvent
         x={secondComingX}
-        y={timelineY - 55}
+        y={TIMELINE_CONSTANTS.eventLabelY}
         label="2nd COMING"
         color="#B22222"
         showArrow={true}
         arrowDirection="down"
-        arrowLength={25}
-        width={75}
-        height={22}
-        fontSize={9}
+        arrowLength={80}
+        width={80}
+        height={24}
+        fontSize={10}
       />
       
       <TimelineEvent
         x={judgementX}
-        y={timelineY - 55}
+        y={TIMELINE_CONSTANTS.eventLabelY}
         label="JUDGEMENT"
         color="#B22222"
         showArrow={true}
         arrowDirection="down"
-        arrowLength={25}
-        width={75}
-        height={22}
-        fontSize={9}
+        arrowLength={80}
+        width={80}
+        height={24}
+        fontSize={10}
       />
+      
+      {/* Bottom annotation */}
+      <text
+        x={width / 2}
+        y={TIMELINE_CONSTANTS.annotationY}
+        textAnchor="middle"
+        fontSize={10}
+        fill="#666"
+        fontStyle="italic"
+      >
+        Rapture and Second Coming occur simultaneously
+      </text>
     </TimelineBase>
   );
 }

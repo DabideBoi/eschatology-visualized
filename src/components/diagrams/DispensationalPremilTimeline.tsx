@@ -24,26 +24,26 @@ export function DispensationalPremilTimeline({ className = '' }: DispensationalP
   const height = TIMELINE_CONSTANTS.defaultHeight;
   const padding = TIMELINE_CONSTANTS.defaultPadding;
   
-  const timelineY = TIMELINE_CONSTANTS.getTimelineY(height);
+  const timelineY = TIMELINE_CONSTANTS.timelineY;
   const timelineStartX = TIMELINE_CONSTANTS.getTimelineStartX(padding);
   const timelineEndX = TIMELINE_CONSTANTS.getTimelineEndX(width, padding);
   const timelineWidth = timelineEndX - timelineStartX;
   
   // Segment positions
-  const segmentHeight = 28;
-  const segmentY = timelineY + 15;
+  const segmentHeight = 32;
+  const segmentY = TIMELINE_CONSTANTS.segmentY;
   
   // Calculate segment positions
   const churchAgeStart = timelineStartX + timelineWidth * 0.05;
   const churchAgeWidth = timelineWidth * 0.32;
   
-  const tribulationStart = churchAgeStart + churchAgeWidth + 5;
+  const tribulationStart = churchAgeStart + churchAgeWidth + 8;
   const tribulationWidth = timelineWidth * 0.12;
   
-  const millenniumStart = tribulationStart + tribulationWidth + 5;
+  const millenniumStart = tribulationStart + tribulationWidth + 8;
   const millenniumWidth = timelineWidth * 0.28;
   
-  const eternityStart = millenniumStart + millenniumWidth + 5;
+  const eternityStart = millenniumStart + millenniumWidth + 8;
   const eternityWidth = timelineWidth * 0.13;
   
   // Event positions
@@ -56,7 +56,7 @@ export function DispensationalPremilTimeline({ className = '' }: DispensationalP
       {/* Society Arrow - declining */}
       <SocietyArrow
         x={churchAgeStart}
-        y={25}
+        y={TIMELINE_CONSTANTS.societyArrowY}
         width={tribulationStart + tribulationWidth - churchAgeStart}
         direction="declining"
         label="SOCIETY GROWS PROGRESSIVELY MORE EVIL"
@@ -79,7 +79,7 @@ export function DispensationalPremilTimeline({ className = '' }: DispensationalP
         height={segmentHeight}
         label="THE CHURCH AGE"
         color="#4169E1"
-        fontSize={9}
+        fontSize={10}
       />
       
       <TimelineSegment
@@ -89,7 +89,7 @@ export function DispensationalPremilTimeline({ className = '' }: DispensationalP
         height={segmentHeight}
         label="TRIBULATION"
         color="#00BCD4"
-        fontSize={8}
+        fontSize={9}
       />
       
       <TimelineSegment
@@ -99,7 +99,7 @@ export function DispensationalPremilTimeline({ className = '' }: DispensationalP
         height={segmentHeight}
         label="MILLENNIUM"
         color="#4169E1"
-        fontSize={9}
+        fontSize={10}
       />
       
       <TimelineSegment
@@ -109,54 +109,66 @@ export function DispensationalPremilTimeline({ className = '' }: DispensationalP
         height={segmentHeight}
         label="ETERNITY"
         color="#00008B"
-        fontSize={9}
+        fontSize={10}
       />
       
       {/* Rapture indicator with dashed lines */}
       <RaptureIndicator
         x={raptureX + 35}
-        y={timelineY - 30}
-        height={35}
+        y={timelineY - 20}
+        height={25}
         color="#1a1a1a"
       />
       
       {/* Events above timeline */}
       <TimelineEvent
         x={raptureX}
-        y={timelineY - 75}
+        y={TIMELINE_CONSTANTS.eventLabelY}
         label="RAPTURE"
         color="#1a1a1a"
         showArrow={false}
-        width={65}
-        height={20}
-        fontSize={9}
+        width={70}
+        height={24}
+        fontSize={10}
       />
       
       <TimelineEvent
         x={secondComingX}
-        y={timelineY - 55}
+        y={TIMELINE_CONSTANTS.eventLabelY}
         label="2nd COMING"
         color="#B22222"
         showArrow={true}
         arrowDirection="down"
-        arrowLength={25}
-        width={75}
-        height={22}
-        fontSize={9}
+        arrowLength={80}
+        width={80}
+        height={24}
+        fontSize={10}
       />
       
       <TimelineEvent
         x={judgementX}
-        y={timelineY - 55}
+        y={TIMELINE_CONSTANTS.eventLabelY}
         label="JUDGEMENT"
         color="#B22222"
         showArrow={true}
         arrowDirection="down"
-        arrowLength={25}
-        width={75}
-        height={22}
-        fontSize={9}
+        arrowLength={80}
+        width={80}
+        height={24}
+        fontSize={10}
       />
+      
+      {/* Bottom annotation */}
+      <text
+        x={width / 2}
+        y={TIMELINE_CONSTANTS.annotationY}
+        textAnchor="middle"
+        fontSize={10}
+        fill="#666"
+        fontStyle="italic"
+      >
+        Two-phase return: Rapture before Tribulation, Second Coming after
+      </text>
     </TimelineBase>
   );
 }
