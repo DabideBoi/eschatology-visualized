@@ -6,6 +6,7 @@ import { cn } from '@/lib/utils';
 
 const navLinks = [
   { href: '/', label: 'Home' },
+  { href: '/beliefs', label: 'What We Believe' },
   { href: '/prophecy', label: 'Prophecy Views' },
   { href: '/millennium', label: 'Millennium Views' },
   { href: '/rapture', label: 'Rapture Views' },
